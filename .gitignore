@@ -1,0 +1,32 @@
+# Credentials and environment-specific files
+*.env
+*.env.local
+config.local.php
+
+# IDE and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+
+# Dependencies (if any)
+vendor/
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Temp/cache
+*.cache
+.cache/
+
+# Backup files
+*.bak
+*.orig
+
+# Build artifacts
+dist/
+build/

@@ -1,0 +1,174 @@
+/* =========================================================
+   Exchange Calendar Integration — css/planning.css
+   ========================================================= */
+
+/* ----------------------------------------------------------
+   Tab Bar
+   ---------------------------------------------------------- */
+.exc-tab-bar {
+    display:         flex;
+    align-items:     center;
+    gap:             6px;
+    padding:         8px 12px;
+    background:      #f8fafc;
+    border-bottom:   1px solid #e2e8f0;
+    border-radius:   8px 8px 0 0;
+    margin-bottom:   0;
+}
+
+.exc-tab-btn {
+    display:         inline-flex;
+    align-items:     center;
+    gap:             6px;
+    padding:         6px 14px;
+    border:          1px solid #d1d5db;
+    border-radius:   20px;
+    background:      #ffffff;
+    color:           #4b5563;
+    font-size:       13px;
+    font-weight:     500;
+    cursor:          pointer;
+    transition:      all 0.15s ease;
+    white-space:     nowrap;
+}
+
+.exc-tab-btn:hover {
+    background:      #f1f5f9;
+    border-color:    #9ca3af;
+    color:           #111827;
+}
+
+.exc-tab-btn.active[data-tab="planning"] {
+    background:      #6b7280;
+    border-color:    #6b7280;
+    color:           #ffffff;
+    box-shadow:      0 1px 4px rgba(107, 114, 128, 0.35);
+}
+
+.exc-tab-btn.active[data-tab="external"] {
+    background:      #4f46e5;
+    border-color:    #4f46e5;
+    color:           #ffffff;
+    box-shadow:      0 1px 4px rgba(79, 70, 229, 0.4);
+}
+
+.exc-tab-btn.active[data-tab="total"] {
+    background:      #0d9488;
+    border-color:    #0d9488;
+    color:           #ffffff;
+    box-shadow:      0 1px 4px rgba(13, 148, 136, 0.4);
+}
+
+.exc-tab-btn i {
+    font-size: 14px;
+}
+
+/* ----------------------------------------------------------
+   FullCalendar Container
+   ---------------------------------------------------------- */
+#exc-calendar-wrap {
+    padding:         0 12px 12px;
+}
+
+#exc-fc-calendar {
+    min-height:      500px;
+}
+
+/* FC butonlarını GLPI temasına uyarla */
+#exc-fc-calendar .fc-button {
+    font-size:       12px;
+    padding:         4px 10px;
+    border-radius:   6px;
+}
+
+#exc-fc-calendar .fc-button-primary {
+    background-color: #4f46e5;
+    border-color:     #4f46e5;
+}
+
+#exc-fc-calendar .fc-button-primary:hover {
+    background-color: #4338ca;
+    border-color:     #4338ca;
+}
+
+#exc-fc-calendar .fc-button-primary:not(:disabled).fc-button-active {
+    background-color: #3730a3;
+    border-color:     #3730a3;
+}
+
+#exc-fc-calendar .fc-daygrid-day-number,
+#exc-fc-calendar .fc-col-header-cell-cushion {
+    text-decoration: none;
+    color:           #374151;
+}
+
+#exc-fc-calendar .fc-day-today {
+    background-color: #ede9fe !important;
+}
+
+/* ----------------------------------------------------------
+   Event renk yamaları
+   ---------------------------------------------------------- */
+#exc-fc-calendar .fc-event {
+    border-radius: 4px;
+    font-size:     12px;
+    font-weight:   500;
+    cursor:        default;
+}
+
+/* EWS Busy */
+#exc-fc-calendar .fc-event[style*="4f46e5"] {
+    border-left: 3px solid #3730a3 !important;
+}
+
+/* EWS Tentative */
+#exc-fc-calendar .fc-event[style*="d97706"] {
+    border-left: 3px solid #b45309 !important;
+}
+
+/* EWS OOF */
+#exc-fc-calendar .fc-event[style*="7c3aed"] {
+    border-left: 3px solid #6d28d9 !important;
+}
+
+/* ----------------------------------------------------------
+   Tooltip
+   ---------------------------------------------------------- */
+#exc-tooltip {
+    position:         fixed;
+    z-index:          99999;
+    max-width:        260px;
+    padding:          10px 14px;
+    background:       #1e293b;
+    color:            #f1f5f9;
+    font-size:        12px;
+    line-height:      1.6;
+    border-radius:    8px;
+    box-shadow:       0 4px 20px rgba(0, 0, 0, 0.35);
+    pointer-events:   none;
+    display:          none;
+    white-space:      normal;
+}
+
+#exc-tooltip b {
+    color: #e2e8f0;
+}
+
+#exc-tooltip i.ti {
+    margin-right: 4px;
+    opacity:      0.75;
+}
+
+/* ----------------------------------------------------------
+   Responsive
+   ---------------------------------------------------------- */
+@media (max-width: 640px) {
+    .exc-tab-bar {
+        flex-wrap: wrap;
+    }
+
+    .exc-tab-btn {
+        font-size: 11px;
+        padding:   5px 10px;
+    }
+}
